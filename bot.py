@@ -121,7 +121,19 @@ def build_message(ch, item, summary_len):
     return "\n\n".join(parts)
 
 
-def send(token, chat_id, text):
+BANNER_BASE = "https://raw.githubusercontent.com/BelleBelle777/news-bot/main/images/"
+
+
+def preview_url(key, item):
+    """글 위에 크게 보일 미리보기 주소.
+    기사 주소를 바로 아는 경우(연합뉴스 등)는 기사 미리보기(대표 사진)를,
+    구글뉴스처럼 중간 주소라 사진이 안 나오는 경우는 채널 배너 이미지를 씁니다."""
+    if "news.google.com" in item["link"]:
+        return BANNER_BASE + key + ".jpg"
+    return item["link"]
+
+
+def send(token, chat_id, text, preview=None):
     if DRY_RUN:
         print(f"--- [{chat_id}] ---\n{text}\n")
         return True
@@ -129,7 +141,10 @@ def send(token, chat_id, text):
         "chat_id": chat_id,
         "text": text,
         "parse_mode": "HTML",
-        "disable_web_page_preview": "false",
+        "link_preview_options": json.dumps(
+            {"url": preview, "prefer_large_media": True, "show_above_text": True}
+            if preview else {"prefer_large_media": True, "show_above_text": True}
+        ),
     }).encode()
     for attempt in range(3):
         req = urllib.request.Request(f"https://api.telegram.org/bot{token}/sendMessage", data=data)
@@ -235,7 +250,7 @@ def main():
         if wait > 0 and not DRY_RUN:
             time.sleep(wait)
         it = items.pop(0)
-        if send(token, chat_id, build_message(ch, it, cfg.get("summary_length", 140))):
+        if send(token, chat_id, build_message(ch, it, cfg.get("summary_length", 140)), preview_url(key, it)):
             seen.append(norm_title(it["title"]))
             posted[key] += 1
         last_sent[chat_id] = time.time()
