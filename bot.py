@@ -121,6 +121,26 @@ def build_message(ch, item, summary_len):
     return "\n\n".join(parts)
 
 
+def build_blog_message(ch, blog, item, summary_len):
+    """뉴스 사이사이에 섞어 올리는 내 블로그 글."""
+    e = html.escape
+    lang = ch.get("lang", "ko")
+    parts = [f"📝 <b>{e(item['title'])}</b>"]
+    if item["desc"]:
+        parts.append(e(shorten(item["desc"], summary_len)))
+    cta = blog.get("cta") or ("👉 블로그에서 전체 글 보기" if lang == "ko" else "👉 Read the full post on our blog")
+    parts.append(f"<a href=\"{e(item['link'], quote=True)}\">{e(cta)}</a>")
+    return "\n\n".join(parts)
+
+
+def pick_blog_item(items, last, now, min_gap_hours):
+    """가장 오래전에 올렸던(또는 아직 안 올린) 블로그 글 하나를 고름. 같은 글은 min_gap 시간 안에 다시 안 올림."""
+    ok = [it for it in items if now - last.get(it["link"], 0) >= min_gap_hours * 3600]
+    if not ok:
+        return None
+    return min(ok, key=lambda it: (last.get(it["link"], 0), -it["ts"]))
+
+
 BANNER_BASE = "https://raw.githubusercontent.com/BelleBelle777/news-bot/main/images/"
 
 
@@ -199,7 +219,12 @@ def main():
             print(f"[{key}] 채널 주소가 비어 있어 건너뜁니다")
             continue
         active[key] = (ch, chat_id)
-    feeds = fetch_all(u for ch, _ in active.values() for u in ch["feeds"])
+    blogs = cfg.get("blogs", {})
+    blog_urls = [blogs[ch["blog"]]["feed"] for ch, _ in active.values()
+                 if ch.get("blog") and blogs.get(ch["blog"], {}).get("feed")]
+    feeds = fetch_all(list(dict.fromkeys([u for ch, _ in active.values() for u in ch["feeds"]] + blog_urls)))
+    blog_state = state.setdefault("_blog", {})
+    now = time.time()
 
     for key, (ch, chat_id) in active.items():
         seen = state.get(key, [])
@@ -235,7 +260,20 @@ def main():
 
         # 최신 기사 우선, 올릴 때는 오래된 것부터 (채널에서 시간순으로 보이게)
         fresh.sort(key=lambda x: x["ts"], reverse=True)
-        queue.append((key, ch, chat_id, seen, list(reversed(fresh[: ch.get("max_posts_per_run", max_posts)])), len(fresh)))
+        to_post = list(reversed(fresh[: ch.get("max_posts_per_run", max_posts)]))
+
+        # 내 블로그 글 섞기: 뉴스 blog_every 개마다 블로그 글 1개
+        blog = blogs.get(ch.get("blog", ""), {})
+        if blog.get("feed") and to_post:
+            meta = blog_state.setdefault(key, {"since": 0, "last": {}})
+            meta["since"] += len(to_post)
+            if meta["since"] >= ch.get("blog_every", cfg.get("blog_every", 6)):
+                b_items, _ = feeds.get(blog["feed"], ([], None))
+                pick = pick_blog_item(b_items, meta["last"], now, cfg.get("blog_repeat_hours", 24))
+                if pick:
+                    to_post.insert(len(to_post) // 2, dict(pick, blog=True))
+                    meta["since"] = 0
+        queue.append((key, ch, chat_id, seen, to_post, len(fresh)))
 
     # 채널들을 번갈아 보내서 채널마다 간격을 두면서 전체 실행 시간은 짧게
     posted = {q[0]: 0 for q in queue}
@@ -250,8 +288,16 @@ def main():
         if wait > 0 and not DRY_RUN:
             time.sleep(wait)
         it = items.pop(0)
-        if send(token, chat_id, build_message(ch, it, cfg.get("summary_length", 140)), preview_url(key, it)):
-            seen.append(norm_title(it["title"]))
+        if it.get("blog"):
+            blog = blogs[ch["blog"]]
+            text, preview = build_blog_message(ch, blog, it, cfg.get("summary_length", 140)), it["link"]
+        else:
+            text, preview = build_message(ch, it, cfg.get("summary_length", 140)), preview_url(key, it)
+        if send(token, chat_id, text, preview):
+            if it.get("blog"):
+                blog_state[key]["last"][it["link"]] = time.time()
+            else:
+                seen.append(norm_title(it["title"]))
             posted[key] += 1
         last_sent[chat_id] = time.time()
         if not DRY_RUN:
