@@ -3,12 +3,17 @@
   "max_posts_per_run": 15,
   "summary_length": 140,
   "blocked_words": [
-    "토토사이트",
-    "사설토토",
+    "betting tips",
+    "bookmaker odds",
+    "casino",
+    "crypto giveaway",
+    "sportsbook",
+    "먹튀",
     "배팅사이트",
     "베팅사이트",
+    "사설토토",
     "카지노사이트",
-    "먹튀"
+    "토토사이트"
   ],
   "channels": {
     "entertainment": {
@@ -83,6 +88,560 @@
       "affiliate": {
         "text": "🔥 지금 뜨는 핫딜 보기",
         "url": ""
+      },
+      "footer": ""
+    },
+    "en01_football_previews": {
+      "lang": "en",
+      "chat_id": "",
+      "emoji": "⚽",
+      "label": "Football Match Previews",
+      "max_posts_per_run": 4,
+      "feeds": [
+        "https://feeds.bbci.co.uk/sport/football/rss.xml",
+        "https://news.google.com/rss/search?q=football+match+preview+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=predicted+lineups+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=team+news+ahead+of+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=Champions+League+preview+when%3A1d&hl=en-US&gl=US&ceid=US:en"
+      ],
+      "affiliate": {
+        "text": "",
+        "url": "",
+        "disclosure": ""
+      },
+      "footer": ""
+    },
+    "en02_premier_league": {
+      "lang": "en",
+      "chat_id": "",
+      "emoji": "🦁",
+      "label": "Premier League Daily",
+      "max_posts_per_run": 4,
+      "feeds": [
+        "https://news.google.com/rss/search?q=Premier+League+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=Arsenal+OR+Liverpool+OR+%22Manchester+City%22+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=Chelsea+OR+%22Manchester+United%22+OR+Tottenham+when%3A1d&hl=en-US&gl=US&ceid=US:en"
+      ],
+      "affiliate": {
+        "text": "",
+        "url": "",
+        "disclosure": ""
+      },
+      "footer": ""
+    },
+    "en03_kleague_asia": {
+      "lang": "en",
+      "chat_id": "",
+      "emoji": "🇰🇷",
+      "label": "K-League & Asian Football",
+      "max_posts_per_run": 4,
+      "feeds": [
+        "https://news.google.com/rss/search?q=K+League+football+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=AFC+Champions+League+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=Son+Heung-min+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=J1+League+OR+%22Saudi+Pro+League%22+when%3A1d&hl=en-US&gl=US&ceid=US:en"
+      ],
+      "affiliate": {
+        "text": "",
+        "url": "",
+        "disclosure": ""
+      },
+      "footer": ""
+    },
+    "en04_nba": {
+      "lang": "en",
+      "chat_id": "",
+      "emoji": "🏀",
+      "label": "NBA Game Analysis",
+      "max_posts_per_run": 4,
+      "feeds": [
+        "https://feeds.bbci.co.uk/sport/basketball/rss.xml",
+        "https://news.google.com/rss/search?q=NBA+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=NBA+game+recap+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=NBA+preview+when%3A1d&hl=en-US&gl=US&ceid=US:en"
+      ],
+      "affiliate": {
+        "text": "",
+        "url": "",
+        "disclosure": ""
+      },
+      "footer": ""
+    },
+    "en05_health": {
+      "lang": "en",
+      "chat_id": "",
+      "emoji": "🩺",
+      "label": "Health News Daily",
+      "max_posts_per_run": 4,
+      "feeds": [
+        "https://feeds.bbci.co.uk/news/health/rss.xml",
+        "https://news.google.com/rss/search?q=health+study+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=medical+research+breakthrough+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=nutrition+study+when%3A1d&hl=en-US&gl=US&ceid=US:en"
+      ],
+      "affiliate": {
+        "text": "",
+        "url": "",
+        "disclosure": ""
+      },
+      "footer": ""
+    },
+    "en06_medical_tourism": {
+      "lang": "en",
+      "chat_id": "",
+      "emoji": "🏥",
+      "label": "Medical Tourism in Korea",
+      "max_posts_per_run": 4,
+      "feeds": [
+        "https://news.google.com/rss/search?q=medical+tourism+Korea+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=Korea+plastic+surgery+foreigners+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=Seoul+hospital+international+patients+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=medical+tourism+when%3A1d&hl=en-US&gl=US&ceid=US:en"
+      ],
+      "affiliate": {
+        "text": "",
+        "url": "",
+        "disclosure": ""
+      },
+      "footer": ""
+    },
+    "en07_personal_finance": {
+      "lang": "en",
+      "chat_id": "",
+      "emoji": "💡",
+      "label": "Personal Finance Tips",
+      "max_posts_per_run": 4,
+      "feeds": [
+        "https://news.google.com/rss/search?q=personal+finance+tips+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=saving+money+tips+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=budgeting+OR+%22credit+score%22+when%3A1d&hl=en-US&gl=US&ceid=US:en"
+      ],
+      "affiliate": {
+        "text": "",
+        "url": "",
+        "disclosure": ""
+      },
+      "footer": ""
+    },
+    "en08_money_news": {
+      "lang": "en",
+      "chat_id": "",
+      "emoji": "💰",
+      "label": "Money News Digest",
+      "max_posts_per_run": 4,
+      "feeds": [
+        "https://feeds.bbci.co.uk/news/business/rss.xml",
+        "https://news.google.com/rss/search?q=stock+market+today+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=economy+news+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=interest+rates+Fed+when%3A1d&hl=en-US&gl=US&ceid=US:en"
+      ],
+      "affiliate": {
+        "text": "",
+        "url": "",
+        "disclosure": ""
+      },
+      "footer": ""
+    },
+    "en09_legal_expats": {
+      "lang": "en",
+      "chat_id": "",
+      "emoji": "⚖️",
+      "label": "Legal Tips for Expats in Korea",
+      "max_posts_per_run": 4,
+      "feeds": [
+        "https://news.google.com/rss/search?q=Korea+visa+foreigners+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=Korea+immigration+law+foreigners+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=foreign+workers+Korea+law+when%3A1d&hl=en-US&gl=US&ceid=US:en"
+      ],
+      "affiliate": {
+        "text": "",
+        "url": "",
+        "disclosure": ""
+      },
+      "footer": ""
+    },
+    "en10_living_korea": {
+      "lang": "en",
+      "chat_id": "",
+      "emoji": "🏠",
+      "label": "Living in Korea Guide",
+      "max_posts_per_run": 4,
+      "feeds": [
+        "https://www.koreaherald.com/rss/020000000000.xml",
+        "https://news.google.com/rss/search?q=living+in+Korea+foreigners+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=Seoul+expats+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=Korea+foreign+residents+when%3A1d&hl=en-US&gl=US&ceid=US:en"
+      ],
+      "affiliate": {
+        "text": "",
+        "url": "",
+        "disclosure": ""
+      },
+      "footer": ""
+    },
+    "en11_kpop": {
+      "lang": "en",
+      "chat_id": "",
+      "emoji": "🎤",
+      "label": "K-Pop Breaking News",
+      "max_posts_per_run": 4,
+      "feeds": [
+        "https://www.soompi.com/feed",
+        "https://news.google.com/rss/search?q=K-pop+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=BTS+OR+BLACKPINK+OR+Stray+Kids+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=K-pop+comeback+when%3A1d&hl=en-US&gl=US&ceid=US:en"
+      ],
+      "affiliate": {
+        "text": "",
+        "url": "",
+        "disclosure": ""
+      },
+      "footer": ""
+    },
+    "en12_kdrama": {
+      "lang": "en",
+      "chat_id": "",
+      "emoji": "📺",
+      "label": "K-Drama Updates",
+      "max_posts_per_run": 4,
+      "feeds": [
+        "https://news.google.com/rss/search?q=K-drama+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=Korean+drama+Netflix+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=Korean+drama+ratings+when%3A1d&hl=en-US&gl=US&ceid=US:en"
+      ],
+      "affiliate": {
+        "text": "",
+        "url": "",
+        "disclosure": ""
+      },
+      "footer": ""
+    },
+    "en13_korea_travel": {
+      "lang": "en",
+      "chat_id": "",
+      "emoji": "✈️",
+      "label": "Korea Travel Tips & Deals",
+      "max_posts_per_run": 4,
+      "feeds": [
+        "https://news.google.com/rss/search?q=Korea+travel+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=Seoul+tourism+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=Jeju+travel+OR+Busan+travel+when%3A1d&hl=en-US&gl=US&ceid=US:en"
+      ],
+      "affiliate": {
+        "text": "",
+        "url": "",
+        "disclosure": ""
+      },
+      "footer": ""
+    },
+    "en14_kbeauty": {
+      "lang": "en",
+      "chat_id": "",
+      "emoji": "💄",
+      "label": "K-Beauty New Arrivals",
+      "max_posts_per_run": 4,
+      "feeds": [
+        "https://news.google.com/rss/search?q=K-beauty+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=Korean+skincare+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=Olive+Young+when%3A1d&hl=en-US&gl=US&ceid=US:en"
+      ],
+      "affiliate": {
+        "text": "",
+        "url": "",
+        "disclosure": ""
+      },
+      "footer": ""
+    },
+    "en15_learn_korean": {
+      "lang": "en",
+      "chat_id": "",
+      "emoji": "🇰🇷",
+      "label": "Learn Korean Daily",
+      "max_posts_per_run": 4,
+      "feeds": [
+        "https://news.google.com/rss/search?q=learn+Korean+language+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=Korean+language+learners+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=TOPIK+OR+Hangul+when%3A1d&hl=en-US&gl=US&ceid=US:en"
+      ],
+      "affiliate": {
+        "text": "",
+        "url": "",
+        "disclosure": ""
+      },
+      "footer": ""
+    },
+    "en16_korean_food": {
+      "lang": "en",
+      "chat_id": "",
+      "emoji": "🍜",
+      "label": "Korean Food & Recipes",
+      "max_posts_per_run": 4,
+      "feeds": [
+        "https://news.google.com/rss/search?q=Korean+food+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=Korean+recipe+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=kimchi+OR+bibimbap+OR+%22Korean+BBQ%22+when%3A1d&hl=en-US&gl=US&ceid=US:en"
+      ],
+      "affiliate": {
+        "text": "",
+        "url": "",
+        "disclosure": ""
+      },
+      "footer": ""
+    },
+    "en17_transfers": {
+      "lang": "en",
+      "chat_id": "",
+      "emoji": "🔁",
+      "label": "Football Transfer News",
+      "max_posts_per_run": 4,
+      "feeds": [
+        "https://news.google.com/rss/search?q=transfer+news+football+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=signs+contract+football+club+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=transfer+rumours+when%3A1d&hl=en-US&gl=US&ceid=US:en"
+      ],
+      "affiliate": {
+        "text": "",
+        "url": "",
+        "disclosure": ""
+      },
+      "footer": ""
+    },
+    "en18_ufc_boxing": {
+      "lang": "en",
+      "chat_id": "",
+      "emoji": "🥊",
+      "label": "UFC & Boxing News",
+      "max_posts_per_run": 4,
+      "feeds": [
+        "https://feeds.bbci.co.uk/sport/boxing/rss.xml",
+        "https://news.google.com/rss/search?q=UFC+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=boxing+fight+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=MMA+news+when%3A1d&hl=en-US&gl=US&ceid=US:en"
+      ],
+      "affiliate": {
+        "text": "",
+        "url": "",
+        "disclosure": ""
+      },
+      "footer": ""
+    },
+    "en19_anime_webtoon": {
+      "lang": "en",
+      "chat_id": "",
+      "emoji": "🎌",
+      "label": "Anime & Webtoon Updates",
+      "max_posts_per_run": 4,
+      "feeds": [
+        "https://www.animenewsnetwork.com/news/rss.xml",
+        "https://news.google.com/rss/search?q=anime+news+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=webtoon+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=manga+anime+adaptation+when%3A1d&hl=en-US&gl=US&ceid=US:en"
+      ],
+      "affiliate": {
+        "text": "",
+        "url": "",
+        "disclosure": ""
+      },
+      "footer": ""
+    },
+    "en20_free_games": {
+      "lang": "en",
+      "chat_id": "",
+      "emoji": "🎮",
+      "label": "Free Games Alert",
+      "max_posts_per_run": 4,
+      "feeds": [
+        "https://news.google.com/rss/search?q=free+games+Epic+Games+Store+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=free+game+Steam+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=free+to+play+game+when%3A1d&hl=en-US&gl=US&ceid=US:en"
+      ],
+      "affiliate": {
+        "text": "",
+        "url": "",
+        "disclosure": ""
+      },
+      "footer": ""
+    },
+    "en21_ai_tools": {
+      "lang": "en",
+      "chat_id": "",
+      "emoji": "🤖",
+      "label": "AI Tools Daily",
+      "max_posts_per_run": 4,
+      "feeds": [
+        "https://news.google.com/rss/search?q=AI+tool+launch+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=ChatGPT+OR+Claude+OR+Gemini+AI+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=generative+AI+app+when%3A1d&hl=en-US&gl=US&ceid=US:en"
+      ],
+      "affiliate": {
+        "text": "",
+        "url": "",
+        "disclosure": ""
+      },
+      "footer": ""
+    },
+    "en22_tech_news": {
+      "lang": "en",
+      "chat_id": "",
+      "emoji": "💻",
+      "label": "Tech News Digest",
+      "max_posts_per_run": 4,
+      "feeds": [
+        "https://feeds.bbci.co.uk/news/technology/rss.xml",
+        "https://www.theverge.com/rss/index.xml",
+        "https://news.google.com/rss/search?q=technology+news+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=Apple+OR+Google+OR+Microsoft+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=smartphone+launch+when%3A1d&hl=en-US&gl=US&ceid=US:en"
+      ],
+      "affiliate": {
+        "text": "",
+        "url": "",
+        "disclosure": ""
+      },
+      "footer": ""
+    },
+    "en23_movies": {
+      "lang": "en",
+      "chat_id": "",
+      "emoji": "🎬",
+      "label": "Netflix & Movie Releases",
+      "max_posts_per_run": 4,
+      "feeds": [
+        "https://news.google.com/rss/search?q=Netflix+new+release+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=movie+trailer+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=box+office+when%3A1d&hl=en-US&gl=US&ceid=US:en"
+      ],
+      "affiliate": {
+        "text": "",
+        "url": "",
+        "disclosure": ""
+      },
+      "footer": ""
+    },
+    "en24_world_news": {
+      "lang": "en",
+      "chat_id": "",
+      "emoji": "🌍",
+      "label": "World Breaking News",
+      "max_posts_per_run": 4,
+      "feeds": [
+        "https://feeds.bbci.co.uk/news/world/rss.xml",
+        "https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=breaking+news+world+when%3A1d&hl=en-US&gl=US&ceid=US:en"
+      ],
+      "affiliate": {
+        "text": "",
+        "url": "",
+        "disclosure": ""
+      },
+      "footer": ""
+    },
+    "en25_amazon_deals": {
+      "lang": "en",
+      "chat_id": "",
+      "emoji": "🛒",
+      "label": "Amazon Deals Daily",
+      "max_posts_per_run": 4,
+      "feeds": [
+        "https://news.google.com/rss/search?q=Amazon+deal+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=Amazon+sale+price+drop+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=best+Amazon+deals+when%3A1d&hl=en-US&gl=US&ceid=US:en"
+      ],
+      "affiliate": {
+        "text": "",
+        "url": "",
+        "disclosure": ""
+      },
+      "footer": ""
+    },
+    "en26_aliexpress": {
+      "lang": "en",
+      "chat_id": "",
+      "emoji": "📦",
+      "label": "AliExpress Finds",
+      "max_posts_per_run": 4,
+      "feeds": [
+        "https://news.google.com/rss/search?q=AliExpress+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=AliExpress+sale+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=Temu+OR+AliExpress+gadgets+when%3A1d&hl=en-US&gl=US&ceid=US:en"
+      ],
+      "affiliate": {
+        "text": "",
+        "url": "",
+        "disclosure": ""
+      },
+      "footer": ""
+    },
+    "en27_free_courses": {
+      "lang": "en",
+      "chat_id": "",
+      "emoji": "🎓",
+      "label": "Free Courses & Coupons",
+      "max_posts_per_run": 4,
+      "feeds": [
+        "https://news.google.com/rss/search?q=free+online+course+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=free+certification+course+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=Coursera+OR+Udemy+free+when%3A1d&hl=en-US&gl=US&ceid=US:en"
+      ],
+      "affiliate": {
+        "text": "",
+        "url": "",
+        "disclosure": ""
+      },
+      "footer": ""
+    },
+    "en28_remote_jobs": {
+      "lang": "en",
+      "chat_id": "",
+      "emoji": "🧑‍💻",
+      "label": "Remote Jobs Worldwide",
+      "max_posts_per_run": 4,
+      "feeds": [
+        "https://weworkremotely.com/remote-jobs.rss",
+        "https://remoteok.com/remote-jobs.rss",
+        "https://news.google.com/rss/search?q=remote+jobs+hiring+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=work+from+home+jobs+when%3A1d&hl=en-US&gl=US&ceid=US:en"
+      ],
+      "affiliate": {
+        "text": "",
+        "url": "",
+        "disclosure": ""
+      },
+      "footer": ""
+    },
+    "en29_digital_nomad": {
+      "lang": "en",
+      "chat_id": "",
+      "emoji": "🌴",
+      "label": "Digital Nomad Life",
+      "max_posts_per_run": 4,
+      "feeds": [
+        "https://news.google.com/rss/search?q=digital+nomad+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=digital+nomad+visa+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=remote+work+travel+when%3A1d&hl=en-US&gl=US&ceid=US:en"
+      ],
+      "affiliate": {
+        "text": "",
+        "url": "",
+        "disclosure": ""
+      },
+      "footer": ""
+    },
+    "en30_life_hacks": {
+      "lang": "en",
+      "chat_id": "",
+      "emoji": "✨",
+      "label": "Life Hacks",
+      "max_posts_per_run": 4,
+      "feeds": [
+        "https://news.google.com/rss/search?q=life+hacks+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=productivity+tips+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=home+cleaning+tips+when%3A1d&hl=en-US&gl=US&ceid=US:en"
+      ],
+      "affiliate": {
+        "text": "",
+        "url": "",
+        "disclosure": ""
       },
       "footer": ""
     }
