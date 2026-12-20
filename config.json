@@ -1,4 +1,5 @@
 {
+  "max_age_hours": 12,
   "max_posts_per_run": 15,
   "summary_length": 140,
   "blocked_words": [

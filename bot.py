@@ -156,6 +156,7 @@ def main():
     blocked = cfg.get("blocked_words", [])
     max_posts = cfg.get("max_posts_per_run", 2)
     first_run_cutoff = time.time() - 3 * 3600  # 처음 실행 때는 최근 3시간 기사만
+    max_age_cutoff = time.time() - cfg.get("max_age_hours", 12) * 3600
     queue = []
 
     for key, ch in cfg["channels"].items():
@@ -188,6 +189,8 @@ def main():
                 continue
             if any(w in it["title"] or w in it["desc"] for w in blocked):
                 continue
+            if it["ts"] and it["ts"] < max_age_cutoff:
+                continue  # 너무 오래된 기사는 속보 채널에 맞지 않아 건너뜀
             if first_run and it["ts"] and it["ts"] < first_run_cutoff:
                 seen.append(nt)  # 오래된 기사는 올리지 않고 본 것으로 처리
                 seen_set.add(nt)
