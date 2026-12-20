@@ -160,7 +160,7 @@ def fetch_all(urls):
             return url, parse_feed(fetch(url)), None
         except Exception as err:  # 피드 하나가 죽어도 나머지는 계속
             return url, [], err
-    with ThreadPoolExecutor(max_workers=16) as pool:
+    with ThreadPoolExecutor(max_workers=6) as pool:
         return {url: (items, err) for url, items, err in pool.map(one, sorted(set(urls)))}
 
 
