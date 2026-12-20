@@ -23,7 +23,7 @@ from email.utils import parsedate_to_datetime
 HERE = os.path.dirname(os.path.abspath(__file__))
 CONFIG_PATH = os.path.join(HERE, "config.json")
 STATE_PATH = os.path.join(HERE, "posted.json")
-KEEP_PER_CHANNEL = 500  # 채널별로 기억할 최근 기사 수
+KEEP_PER_CHANNEL = 5000  # 채널별로 기억할 최근 기사 수
 UA = "Mozilla/5.0 (compatible; news-channel-bot/1.0)"
 DRY_RUN = os.environ.get("DRY_RUN") == "1"
 COUPANG_DISCLOSURE = "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
@@ -143,6 +143,7 @@ def main():
     blocked = cfg.get("blocked_words", [])
     max_posts = cfg.get("max_posts_per_run", 2)
     first_run_cutoff = time.time() - 3 * 3600  # 처음 실행 때는 최근 3시간 기사만
+    queue = []
 
     for key, ch in cfg["channels"].items():
         chat_id = os.environ.get(ch["chat_secret"], "").strip() or ch.get("chat_id", "")
@@ -182,14 +183,23 @@ def main():
 
         # 최신 기사 우선, 올릴 때는 오래된 것부터 (채널에서 시간순으로 보이게)
         fresh.sort(key=lambda x: x["ts"], reverse=True)
-        to_post = list(reversed(fresh[:max_posts]))
-        posted = 0
-        for it in to_post:
-            if send(token, chat_id, build_message(ch, it, cfg.get("summary_length", 140))):
-                seen.append(norm_title(it["title"]))
-                posted += 1
-                time.sleep(1.5)
-        print(f"[{key}] 새 기사 {len(fresh)}개 중 {posted}개 게시")
+        queue.append((key, ch, chat_id, seen, list(reversed(fresh[:max_posts])), len(fresh)))
+
+    # 세 채널을 번갈아 보내서 채널마다 간격을 두면서 전체 실행 시간은 짧게
+    posted = {q[0]: 0 for q in queue}
+    i = 0
+    while any(q[4] for q in queue):
+        key, ch, chat_id, seen, items, _ = queue[i % len(queue)]
+        i += 1
+        if not items:
+            continue
+        it = items.pop(0)
+        if send(token, chat_id, build_message(ch, it, cfg.get("summary_length", 140))):
+            seen.append(norm_title(it["title"]))
+            posted[key] += 1
+        time.sleep(1)
+    for key, ch, chat_id, seen, _, n_fresh in queue:
+        print(f"[{key}] 새 기사 {n_fresh}개 중 {posted[key]}개 게시")
         state[key] = seen[-KEEP_PER_CHANNEL:]
 
     if not DRY_RUN:
