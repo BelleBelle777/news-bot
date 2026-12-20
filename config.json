@@ -11,6 +11,7 @@
   ],
   "channels": {
     "entertainment": {
+      "chat_id": "@ent_now_kr",
       "chat_secret": "CH_ENT",
       "emoji": "🎬",
       "label": "연예 뉴스 속보",
@@ -25,6 +26,7 @@
       "footer": ""
     },
     "sports": {
+      "chat_id": "@sports_view_kr",
       "chat_secret": "CH_SPORTS",
       "emoji": "⚽",
       "label": "오늘의 경기 분석",
@@ -39,6 +41,7 @@
       "footer": ""
     },
     "issue": {
+      "chat_id": "@issue_now_kr",
       "chat_secret": "CH_ISSUE",
       "emoji": "🔥",
       "label": "실시간 이슈 속보",

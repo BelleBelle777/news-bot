@@ -145,7 +145,7 @@ def main():
     first_run_cutoff = time.time() - 3 * 3600  # 처음 실행 때는 최근 3시간 기사만
 
     for key, ch in cfg["channels"].items():
-        chat_id = os.environ.get(ch["chat_secret"], "").strip()
+        chat_id = os.environ.get(ch["chat_secret"], "").strip() or ch.get("chat_id", "")
         if not chat_id:
             print(f"[{key}] {ch['chat_secret']} 가 비어 있어 건너뜁니다")
             continue
