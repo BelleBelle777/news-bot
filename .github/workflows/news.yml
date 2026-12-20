@@ -2,10 +2,10 @@ name: 뉴스 자동 게시
 
 on:
   schedule:
-    # 한국시간 오전 7시 ~ 밤 12시, 20분마다 (정각은 GitHub가 붐벼서 7분·27분·47분) (GitHub 시간은 UTC 기준)
-    # 비공개 저장소 무료 한도(월 2,000분) 안에 들도록 20분 간격
-    - cron: "7,27,47 22,23,0-14 * * *"
-  workflow_dispatch: {}   # 'Run workflow' 버튼으로 바로 실행 가능
+    # 매시 17분에 시작. 한 번 시작하면 약 5시간 50분 동안 3분마다 새 기사를 확인해 올림.
+    # 이전 실행이 아직 돌고 있으면 기다렸다가 이어서 돌아서 끊김이 없음.
+    - cron: "17 * * * *"
+  workflow_dispatch: {}
 
 permissions:
   contents: write
@@ -17,23 +17,29 @@ concurrency:
 jobs:
   post:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: 새 기사 올리기
+      - name: 3분마다 새 기사 올리기 (한국시간 오전 7시 ~ 밤 12시)
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
-          CH_ENT: ${{ secrets.CH_ENT }}
-          CH_SPORTS: ${{ secrets.CH_SPORTS }}
-          CH_ISSUE: ${{ secrets.CH_ISSUE }}
-        run: python bot.py
-      - name: 올린 기사 기록 저장
         run: |
           git config user.name "news-bot"
           git config user.email "news-bot@users.noreply.github.com"
-          git add posted.json
-          git diff --cached --quiet || git commit -m "올린 기사 기록 갱신"
-          git push
+          end=$(( $(date +%s) + 345*60 ))
+          while [ "$(date +%s)" -lt "$end" ]; do
+            hour=$(TZ=Asia/Seoul date +%H)
+            if [ "$hour" -ge 7 ]; then
+              python bot.py || echo "이번 회차 실패, 3분 뒤 다시 시도"
+              git add posted.json
+              if ! git diff --cached --quiet; then
+                git commit -qm "올린 기사 기록 갱신"
+                git pull -q --rebase -X theirs || true
+                git push -q || echo "기록 저장 실패, 다음 회차에 다시 시도"
+              fi
+            fi
+            sleep 180
+          done
