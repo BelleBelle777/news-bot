@@ -18,6 +18,7 @@ import time
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
 from email.utils import parsedate_to_datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -27,7 +28,10 @@ KEEP_PER_CHANNEL = 5000  # 채널별로 기억할 최근 기사 수
 UA = "Mozilla/5.0 (compatible; news-channel-bot/1.0)"
 DRY_RUN = os.environ.get("DRY_RUN") == "1"
 COUPANG_DISCLOSURE = "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
+GENERIC_DISCLOSURE_EN = "Affiliate link: we may earn a small commission at no extra cost to you."
 SOURCE_NAMES = {"www.yna.co.kr": "연합뉴스", "yna.co.kr": "연합뉴스"}
+READ_MORE = {"ko": "원문 보기", "en": "Read more"}
+PER_CHAT_GAP = 3.0  # 같은 채널에 연달아 보낼 때 최소 간격(초) - 텔레그램 속도 제한 대비
 
 
 def load_json(path, default):
@@ -100,14 +104,18 @@ def shorten(text, limit):
 
 def build_message(ch, item, summary_len):
     e = html.escape
+    lang = ch.get("lang", "ko")
     parts = [f"{ch.get('emoji', '📰')} <b>{e(item['title'])}</b>"]
     if item["desc"]:
         parts.append(e(shorten(item["desc"], summary_len)))
-    parts.append(f"📰 {e(item['source'])} · <a href=\"{e(item['link'], quote=True)}\">원문 보기</a>")
+    read_more = READ_MORE.get(lang, READ_MORE["en"])
+    parts.append(f"📰 {e(item['source'])} · <a href=\"{e(item['link'], quote=True)}\">{read_more}</a>")
     aff = ch.get("affiliate") or {}
     if aff.get("url"):
-        label = aff.get("text") or "오늘의 추천 상품 보러가기"
-        parts.append(f"🛍 <a href=\"{e(aff['url'], quote=True)}\">{e(label)}</a>\n<i>{e(COUPANG_DISCLOSURE)}</i>")
+        default_label = "오늘의 추천 상품 보러가기" if lang == "ko" else "Today's picks"
+        label = aff.get("text") or default_label
+        disclosure = aff.get("disclosure") or (COUPANG_DISCLOSURE if lang == "ko" else GENERIC_DISCLOSURE_EN)
+        parts.append(f"🛍 <a href=\"{e(aff['url'], quote=True)}\">{e(label)}</a>\n<i>{e(disclosure)}</i>")
     if ch.get("footer"):
         parts.append(ch["footer"])  # 제휴 링크 등 (HTML 허용)
     return "\n\n".join(parts)
@@ -145,6 +153,17 @@ def send(token, chat_id, text):
     return False
 
 
+def fetch_all(urls):
+    """모든 피드를 동시에 받아오기 (채널이 많아도 실행 시간이 짧게)."""
+    def one(url):
+        try:
+            return url, parse_feed(fetch(url)), None
+        except Exception as err:  # 피드 하나가 죽어도 나머지는 계속
+            return url, [], err
+    with ThreadPoolExecutor(max_workers=16) as pool:
+        return {url: (items, err) for url, items, err in pool.map(one, sorted(set(urls)))}
+
+
 def main():
     cfg = load_json(CONFIG_PATH, None)
     if not cfg:
@@ -158,23 +177,25 @@ def main():
     first_run_cutoff = time.time() - 3 * 3600  # 처음 실행 때는 최근 3시간 기사만
     max_age_cutoff = time.time() - cfg.get("max_age_hours", 12) * 3600
     queue = []
-
+    active = {}
     for key, ch in cfg["channels"].items():
-        chat_id = os.environ.get(ch["chat_secret"], "").strip() or ch.get("chat_id", "")
+        chat_id = os.environ.get(ch.get("chat_secret", ""), "").strip() or ch.get("chat_id", "")
         if not chat_id:
-            print(f"[{key}] {ch['chat_secret']} 가 비어 있어 건너뜁니다")
+            print(f"[{key}] 채널 주소가 비어 있어 건너뜁니다")
             continue
+        active[key] = (ch, chat_id)
+    feeds = fetch_all(u for ch, _ in active.values() for u in ch["feeds"])
+
+    for key, (ch, chat_id) in active.items():
         seen = state.get(key, [])
         seen_set = set(seen)
         first_run = not seen
 
         items, titles = [], set()
         for url in ch["feeds"]:
-            try:
-                feed_items = parse_feed(fetch(url))
-            except Exception as err:  # 피드 하나가 죽어도 나머지는 계속
+            feed_items, err = feeds.get(url, ([], None))
+            if err:
                 print(f"[{key}] 피드 실패 {url}: {err}", file=sys.stderr)
-                continue
             for it in feed_items:
                 nt = norm_title(it["title"])
                 if nt in titles:
@@ -199,21 +220,27 @@ def main():
 
         # 최신 기사 우선, 올릴 때는 오래된 것부터 (채널에서 시간순으로 보이게)
         fresh.sort(key=lambda x: x["ts"], reverse=True)
-        queue.append((key, ch, chat_id, seen, list(reversed(fresh[:max_posts])), len(fresh)))
+        queue.append((key, ch, chat_id, seen, list(reversed(fresh[: ch.get("max_posts_per_run", max_posts)])), len(fresh)))
 
-    # 세 채널을 번갈아 보내서 채널마다 간격을 두면서 전체 실행 시간은 짧게
+    # 채널들을 번갈아 보내서 채널마다 간격을 두면서 전체 실행 시간은 짧게
     posted = {q[0]: 0 for q in queue}
+    last_sent = {}
     i = 0
     while any(q[4] for q in queue):
         key, ch, chat_id, seen, items, _ = queue[i % len(queue)]
         i += 1
         if not items:
             continue
+        wait = last_sent.get(chat_id, 0) + PER_CHAT_GAP - time.time()
+        if wait > 0 and not DRY_RUN:
+            time.sleep(wait)
         it = items.pop(0)
         if send(token, chat_id, build_message(ch, it, cfg.get("summary_length", 140))):
             seen.append(norm_title(it["title"]))
             posted[key] += 1
-        time.sleep(1)
+        last_sent[chat_id] = time.time()
+        if not DRY_RUN:
+            time.sleep(0.1)
     for key, ch, chat_id, seen, _, n_fresh in queue:
         print(f"[{key}] 새 기사 {n_fresh}개 중 {posted[key]}개 게시")
         state[key] = seen[-KEEP_PER_CHANNEL:]
