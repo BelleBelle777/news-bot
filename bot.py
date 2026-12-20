@@ -1,0 +1,201 @@
+"""텔레그램 채널 자동 뉴스 봇.
+
+config.json 에 적힌 RSS 피드에서 새 기사를 가져와
+제목 + 짧은 요약 + 원문 링크만 채널에 올립니다 (기사 전문은 복사하지 않음).
+이미 올린 기사는 posted.json 에 기록해서 다시 올리지 않습니다.
+
+환경변수(= GitHub Secrets):
+  BOT_TOKEN  BotFather 에게 받은 봇 토큰
+  CH_ENT, CH_SPORTS, CH_ISSUE  각 채널 주소 (예: @my_channel)
+  DRY_RUN=1  실제로 보내지 않고 화면에만 출력 (시험용)
+"""
+import html
+import json
+import os
+import re
+import sys
+import time
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from email.utils import parsedate_to_datetime
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+CONFIG_PATH = os.path.join(HERE, "config.json")
+STATE_PATH = os.path.join(HERE, "posted.json")
+KEEP_PER_CHANNEL = 500  # 채널별로 기억할 최근 기사 수
+UA = "Mozilla/5.0 (compatible; news-channel-bot/1.0)"
+DRY_RUN = os.environ.get("DRY_RUN") == "1"
+COUPANG_DISCLOSURE = "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
+SOURCE_NAMES = {"www.yna.co.kr": "연합뉴스", "yna.co.kr": "연합뉴스"}
+
+
+def load_json(path, default):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return default
+
+
+def fetch(url):
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        return r.read()
+
+
+def clean_text(raw):
+    text = re.sub(r"<[^>]+>", " ", raw or "")
+    text = html.unescape(text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def norm_title(title):
+    # 같은 기사가 여러 피드에 나올 때 걸러내기 위한 키
+    title = re.sub(r"\s+-\s+[^-]+$", "", title)  # 구글뉴스 " - 언론사" 꼬리 제거
+    return re.sub(r"[^0-9a-zA-Z가-힣]", "", title).lower()
+
+
+def parse_feed(data):
+    root = ET.fromstring(data)
+    items = []
+    for it in root.iter("item"):
+        title = clean_text(it.findtext("title"))
+        link = (it.findtext("link") or "").strip()
+        if not title or not link:
+            continue
+        desc = clean_text(it.findtext("description"))
+        source = clean_text(it.findtext("source"))
+        if not source:
+            m = re.search(r"\s+-\s+([^-]+)$", title)
+            host = urllib.parse.urlparse(link).netloc
+            source = m.group(1).strip() if m else SOURCE_NAMES.get(host, host)
+        else:
+            title = re.sub(r"\s+-\s+" + re.escape(source) + r"$", "", title)
+        # 구글뉴스 설명은 제목 반복뿐이라 요약으로 쓰지 않음
+        if "news.google.com" in link or norm_title(desc).startswith(norm_title(title)[:15]):
+            desc = ""
+        ts = 0.0
+        pub = it.findtext("pubDate")
+        if pub:
+            try:
+                ts = parsedate_to_datetime(pub).timestamp()
+            except (TypeError, ValueError):
+                pass
+        items.append({"title": title, "link": link, "desc": desc, "source": source, "ts": ts})
+    return items
+
+
+def shorten(text, limit):
+    if len(text) <= limit:
+        return text
+    cut = text[:limit]
+    # 문장 끝에서 자르기
+    for sep in (". ", "다. ", "다."):
+        i = cut.rfind(sep)
+        if i > limit * 0.5:
+            return cut[: i + len(sep)].strip()
+    return cut.rstrip() + "…"
+
+
+def build_message(ch, item, summary_len):
+    e = html.escape
+    parts = [f"{ch.get('emoji', '📰')} <b>{e(item['title'])}</b>"]
+    if item["desc"]:
+        parts.append(e(shorten(item["desc"], summary_len)))
+    parts.append(f"📰 {e(item['source'])} · <a href=\"{e(item['link'], quote=True)}\">원문 보기</a>")
+    aff = ch.get("affiliate") or {}
+    if aff.get("url"):
+        label = aff.get("text") or "오늘의 추천 상품 보러가기"
+        parts.append(f"🛍 <a href=\"{e(aff['url'], quote=True)}\">{e(label)}</a>\n<i>{e(COUPANG_DISCLOSURE)}</i>")
+    if ch.get("footer"):
+        parts.append(ch["footer"])  # 제휴 링크 등 (HTML 허용)
+    return "\n\n".join(parts)
+
+
+def send(token, chat_id, text):
+    if DRY_RUN:
+        print(f"--- [{chat_id}] ---\n{text}\n")
+        return True
+    data = urllib.parse.urlencode({
+        "chat_id": chat_id,
+        "text": text,
+        "parse_mode": "HTML",
+        "disable_web_page_preview": "false",
+    }).encode()
+    req = urllib.request.Request(f"https://api.telegram.org/bot{token}/sendMessage", data=data)
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return json.load(r).get("ok", False)
+    except urllib.error.HTTPError as err:
+        print(f"  ! 텔레그램 오류 {err.code}: {err.read().decode(errors='replace')}", file=sys.stderr)
+        return False
+
+
+def main():
+    cfg = load_json(CONFIG_PATH, None)
+    if not cfg:
+        sys.exit("config.json 을 읽을 수 없습니다")
+    state = load_json(STATE_PATH, {})
+    token = os.environ.get("BOT_TOKEN", "")
+    if not token and not DRY_RUN:
+        sys.exit("BOT_TOKEN 이 없습니다 (GitHub Secrets 에 넣어 주세요)")
+    blocked = cfg.get("blocked_words", [])
+    max_posts = cfg.get("max_posts_per_run", 2)
+    first_run_cutoff = time.time() - 3 * 3600  # 처음 실행 때는 최근 3시간 기사만
+
+    for key, ch in cfg["channels"].items():
+        chat_id = os.environ.get(ch["chat_secret"], "").strip()
+        if not chat_id:
+            print(f"[{key}] {ch['chat_secret']} 가 비어 있어 건너뜁니다")
+            continue
+        seen = state.get(key, [])
+        seen_set = set(seen)
+        first_run = not seen
+
+        items, titles = [], set()
+        for url in ch["feeds"]:
+            try:
+                feed_items = parse_feed(fetch(url))
+            except Exception as err:  # 피드 하나가 죽어도 나머지는 계속
+                print(f"[{key}] 피드 실패 {url}: {err}", file=sys.stderr)
+                continue
+            for it in feed_items:
+                nt = norm_title(it["title"])
+                if nt in titles:
+                    continue
+                titles.add(nt)
+                items.append(it)
+
+        fresh = []
+        for it in items:
+            nt = norm_title(it["title"])
+            if nt in seen_set or it["link"] in seen_set:
+                continue
+            if any(w in it["title"] or w in it["desc"] for w in blocked):
+                continue
+            if first_run and it["ts"] and it["ts"] < first_run_cutoff:
+                seen.append(nt)  # 오래된 기사는 올리지 않고 본 것으로 처리
+                seen_set.add(nt)
+                continue
+            fresh.append(it)
+
+        # 최신 기사 우선, 올릴 때는 오래된 것부터 (채널에서 시간순으로 보이게)
+        fresh.sort(key=lambda x: x["ts"], reverse=True)
+        to_post = list(reversed(fresh[:max_posts]))
+        posted = 0
+        for it in to_post:
+            if send(token, chat_id, build_message(ch, it, cfg.get("summary_length", 140))):
+                seen.append(norm_title(it["title"]))
+                posted += 1
+                time.sleep(1.5)
+        print(f"[{key}] 새 기사 {len(fresh)}개 중 {posted}개 게시")
+        state[key] = seen[-KEEP_PER_CHANNEL:]
+
+    if not DRY_RUN:
+        with open(STATE_PATH, "w", encoding="utf-8") as f:
+            json.dump(state, f, ensure_ascii=False, indent=0)
+
+
+if __name__ == "__main__":
+    main()

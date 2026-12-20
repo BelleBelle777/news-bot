@@ -1,0 +1,38 @@
+name: 뉴스 자동 게시
+
+on:
+  schedule:
+    # 한국시간 오전 7시 ~ 밤 12시, 매시 정각 5분 (GitHub 시간은 UTC 기준)
+    - cron: "5 22,23,0-14 * * *"
+  workflow_dispatch: {}   # 'Run workflow' 버튼으로 바로 실행 가능
+
+permissions:
+  contents: write
+
+concurrency:
+  group: news-bot
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 새 기사 올리기
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          CH_ENT: ${{ secrets.CH_ENT }}
+          CH_SPORTS: ${{ secrets.CH_SPORTS }}
+          CH_ISSUE: ${{ secrets.CH_ISSUE }}
+        run: python bot.py
+      - name: 올린 기사 기록 저장
+        run: |
+          git config user.name "news-bot"
+          git config user.email "news-bot@users.noreply.github.com"
+          git add posted.json
+          git diff --cached --quiet || git commit -m "올린 기사 기록 갱신"
+          git push

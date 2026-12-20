@@ -1,0 +1,56 @@
+{
+  "max_posts_per_run": 2,
+  "summary_length": 140,
+  "blocked_words": [
+    "토토사이트",
+    "사설토토",
+    "배팅사이트",
+    "베팅사이트",
+    "카지노사이트",
+    "먹튀"
+  ],
+  "channels": {
+    "entertainment": {
+      "chat_secret": "CH_ENT",
+      "emoji": "🎬",
+      "label": "연예 뉴스 속보",
+      "feeds": [
+        "https://www.yna.co.kr/rss/entertainment.xml",
+        "https://news.google.com/rss/search?q=%EC%97%B0%EC%98%88+when:1h&hl=ko&gl=KR&ceid=KR:ko"
+      ],
+      "affiliate": {
+        "text": "🎁 아이돌 굿즈·앨범 최저가 보기",
+        "url": ""
+      },
+      "footer": ""
+    },
+    "sports": {
+      "chat_secret": "CH_SPORTS",
+      "emoji": "⚽",
+      "label": "오늘의 경기 분석",
+      "feeds": [
+        "https://www.yna.co.kr/rss/sports.xml",
+        "https://news.google.com/rss/search?q=%EA%B2%BD%EA%B8%B0+%EB%B6%84%EC%84%9D+OR+%ED%94%84%EB%A6%AC%EB%B7%B0+OR+%EA%B2%BD%EA%B8%B0+%EA%B2%B0%EA%B3%BC+when:1d&hl=ko&gl=KR&ceid=KR:ko"
+      ],
+      "affiliate": {
+        "text": "⚽ 인기 스포츠 용품 보기",
+        "url": ""
+      },
+      "footer": ""
+    },
+    "issue": {
+      "chat_secret": "CH_ISSUE",
+      "emoji": "🔥",
+      "label": "실시간 이슈 속보",
+      "feeds": [
+        "https://www.yna.co.kr/rss/news.xml",
+        "https://news.google.com/rss?hl=ko&gl=KR&ceid=KR:ko"
+      ],
+      "affiliate": {
+        "text": "🔥 지금 뜨는 핫딜 보기",
+        "url": ""
+      },
+      "footer": ""
+    }
+  }
+}
