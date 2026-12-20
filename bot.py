@@ -86,7 +86,13 @@ def parse_feed(data):
                 ts = parsedate_to_datetime(pub).timestamp()
             except (TypeError, ValueError):
                 pass
-        items.append({"title": title, "link": link, "desc": desc, "source": source, "ts": ts})
+        image = ""
+        for el in it:
+            if el.tag.endswith("}content") or el.tag.endswith("}thumbnail") or el.tag == "enclosure":
+                if (el.get("type") or "image").startswith("image") and el.get("url"):
+                    image = el.get("url")
+                    break
+        items.append({"title": title, "link": link, "desc": desc, "source": source, "ts": ts, "image": image})
     return items
 
 
@@ -148,6 +154,8 @@ def preview_url(key, item):
     """글 위에 크게 보일 미리보기 주소.
     기사 주소를 바로 아는 경우(연합뉴스 등)는 기사 미리보기(대표 사진)를,
     구글뉴스처럼 중간 주소라 사진이 안 나오는 경우는 채널 배너 이미지를 씁니다."""
+    if item.get("image"):
+        return item["image"]  # 피드에 들어 있는 기사 대표 사진
     if "news.google.com" in item["link"]:
         return BANNER_BASE + key + ".jpg"
     return item["link"]
