@@ -2,9 +2,9 @@ name: 뉴스 자동 게시
 
 on:
   schedule:
-    # 한국시간 오전 7시 ~ 밤 12시, 20분마다 (GitHub 시간은 UTC 기준)
+    # 한국시간 오전 7시 ~ 밤 12시, 20분마다 (정각은 GitHub가 붐벼서 7분·27분·47분) (GitHub 시간은 UTC 기준)
     # 비공개 저장소 무료 한도(월 2,000분) 안에 들도록 20분 간격
-    - cron: "*/20 22,23,0-14 * * *"
+    - cron: "7,27,47 22,23,0-14 * * *"
   workflow_dispatch: {}   # 'Run workflow' 버튼으로 바로 실행 가능
 
 permissions:
