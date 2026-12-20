@@ -64,7 +64,8 @@
         "text": "⚽ 인기 스포츠 용품 보기",
         "url": ""
       },
-      "footer": ""
+      "footer": "",
+      "blog": "sports"
     },
     "issue": {
       "chat_id": "@issue_now_kr",
@@ -109,7 +110,8 @@
         "url": "",
         "disclosure": ""
       },
-      "footer": ""
+      "footer": "",
+      "blog": "sports"
     },
     "en02_premier_league": {
       "lang": "en",
@@ -127,7 +129,8 @@
         "url": "",
         "disclosure": ""
       },
-      "footer": ""
+      "footer": "",
+      "blog": "sports"
     },
     "en03_kleague_asia": {
       "lang": "en",
@@ -146,7 +149,8 @@
         "url": "",
         "disclosure": ""
       },
-      "footer": ""
+      "footer": "",
+      "blog": "sports"
     },
     "en04_nba": {
       "lang": "en",
@@ -165,7 +169,8 @@
         "url": "",
         "disclosure": ""
       },
-      "footer": ""
+      "footer": "",
+      "blog": "sports"
     },
     "en05_health": {
       "lang": "en",
@@ -184,7 +189,8 @@
         "url": "",
         "disclosure": ""
       },
-      "footer": ""
+      "footer": "",
+      "blog": "health"
     },
     "en06_medical_tourism": {
       "lang": "en",
@@ -203,7 +209,8 @@
         "url": "",
         "disclosure": ""
       },
-      "footer": ""
+      "footer": "",
+      "blog": "health"
     },
     "en07_personal_finance": {
       "lang": "en",
@@ -221,7 +228,8 @@
         "url": "",
         "disclosure": ""
       },
-      "footer": ""
+      "footer": "",
+      "blog": "money"
     },
     "en08_money_news": {
       "lang": "en",
@@ -240,7 +248,8 @@
         "url": "",
         "disclosure": ""
       },
-      "footer": ""
+      "footer": "",
+      "blog": "money"
     },
     "en09_legal_expats": {
       "lang": "en",
@@ -258,7 +267,8 @@
         "url": "",
         "disclosure": ""
       },
-      "footer": ""
+      "footer": "",
+      "blog": "law"
     },
     "en10_living_korea": {
       "lang": "en",
@@ -279,7 +289,8 @@
         "url": "",
         "disclosure": ""
       },
-      "footer": ""
+      "footer": "",
+      "blog": "law"
     },
     "en11_kpop": {
       "lang": "en",
@@ -649,6 +660,29 @@
         "disclosure": ""
       },
       "footer": ""
+    }
+  },
+  "blog_every": 6,
+  "blog_repeat_hours": 24,
+  "blogs": {
+    "sports": {
+      "name": "오늘의 경기 분석 (블로그)",
+      "feed": "https://todaymatch-view.blogspot.com/feeds/posts/default?alt=rss"
+    },
+    "health": {
+      "name": "모두의 병원 (블로그)",
+      "feed": "",
+      "note": "블로그 주소를 받으면 https://주소/feeds/posts/default?alt=rss 를 넣기"
+    },
+    "law": {
+      "name": "모두의 법 (블로그)",
+      "feed": "",
+      "note": "블로그 주소를 받으면 https://주소/feeds/posts/default?alt=rss 를 넣기"
+    },
+    "money": {
+      "name": "모두의 돈 (블로그)",
+      "feed": "",
+      "note": "블로그 주소를 받으면 https://주소/feeds/posts/default?alt=rss 를 넣기"
     }
   }
 }
