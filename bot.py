@@ -123,13 +123,26 @@ def send(token, chat_id, text):
         "parse_mode": "HTML",
         "disable_web_page_preview": "false",
     }).encode()
-    req = urllib.request.Request(f"https://api.telegram.org/bot{token}/sendMessage", data=data)
-    try:
-        with urllib.request.urlopen(req, timeout=20) as r:
-            return json.load(r).get("ok", False)
-    except urllib.error.HTTPError as err:
-        print(f"  ! 텔레그램 오류 {err.code}: {err.read().decode(errors='replace')}", file=sys.stderr)
-        return False
+    for attempt in range(3):
+        req = urllib.request.Request(f"https://api.telegram.org/bot{token}/sendMessage", data=data)
+        try:
+            with urllib.request.urlopen(req, timeout=20) as r:
+                return json.load(r).get("ok", False)
+        except urllib.error.HTTPError as err:
+            body = err.read().decode(errors="replace")
+            if err.code == 429:  # 너무 빠름: 텔레그램이 알려준 시간만큼 쉬고 재시도
+                try:
+                    wait = json.loads(body)["parameters"]["retry_after"]
+                except (ValueError, KeyError):
+                    wait = 5
+                time.sleep(min(wait, 30) + 1)
+                continue
+            print(f"  ! 텔레그램 오류 {err.code}: {body}", file=sys.stderr)
+            return False
+        except Exception as err:  # 일시적인 네트워크 끊김
+            print(f"  ! 전송 재시도 ({err})", file=sys.stderr)
+            time.sleep(3)
+    return False
 
 
 def main():
