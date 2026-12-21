@@ -15,6 +15,30 @@
     "카지노사이트",
     "토토사이트"
   ],
+  "blog_every": 6,
+  "blog_repeat_hours": 24,
+  "blogs": {
+    "sports": {
+      "name": "오늘의 경기 분석 (블로그)",
+      "feed": "https://todaymatch-view.blogspot.com/feeds/posts/default?alt=rss"
+    },
+    "health": {
+      "name": "모두의 병원 (블로그)",
+      "feed": "",
+      "note": "블로그 주소를 받으면 https://주소/feeds/posts/default?alt=rss 를 넣기"
+    },
+    "law": {
+      "name": "모두의 법 (블로그)",
+      "feed": "",
+      "note": "블로그 주소를 받으면 https://주소/feeds/posts/default?alt=rss 를 넣기"
+    },
+    "money": {
+      "name": "모두의 돈 (블로그)",
+      "feed": "",
+      "note": "블로그 주소를 받으면 https://주소/feeds/posts/default?alt=rss 를 넣기"
+    }
+  },
+  "style": "compact",
   "channels": {
     "entertainment": {
       "chat_id": "@ent_now_kr",
@@ -655,29 +679,6 @@
         "disclosure": ""
       },
       "footer": ""
-    }
-  },
-  "blog_every": 6,
-  "blog_repeat_hours": 24,
-  "blogs": {
-    "sports": {
-      "name": "오늘의 경기 분석 (블로그)",
-      "feed": "https://todaymatch-view.blogspot.com/feeds/posts/default?alt=rss"
-    },
-    "health": {
-      "name": "모두의 병원 (블로그)",
-      "feed": "",
-      "note": "블로그 주소를 받으면 https://주소/feeds/posts/default?alt=rss 를 넣기"
-    },
-    "law": {
-      "name": "모두의 법 (블로그)",
-      "feed": "",
-      "note": "블로그 주소를 받으면 https://주소/feeds/posts/default?alt=rss 를 넣기"
-    },
-    "money": {
-      "name": "모두의 돈 (블로그)",
-      "feed": "",
-      "note": "블로그 주소를 받으면 https://주소/feeds/posts/default?alt=rss 를 넣기"
     }
   }
 }

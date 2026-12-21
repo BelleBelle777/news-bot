@@ -108,6 +108,32 @@ def shorten(text, limit):
     return cut.rstrip() + "…"
 
 
+def link_line(item, lang):
+    """원문 주소. 기사 주소를 그대로 보여주되, 구글뉴스 중간 주소는 길고 지저분해서 글자 링크로."""
+    e = html.escape
+    url = item["link"]
+    if "news.google.com" in url or len(url) > 120:
+        label = "🔗 " + READ_MORE.get(lang, READ_MORE["en"])
+        return f"<a href=\"{e(url, quote=True)}\">{label}</a>"
+    return e(url)
+
+
+def build_compact(ch, item):
+    """참고 채널(단독·속보 콜렉터) 형식: [언론사] 제목 + 빈 줄 + 원문 주소. 사진·요약 없음."""
+    e = html.escape
+    lang = ch.get("lang", "ko")
+    src = "블로그" if item.get("blog") and lang == "ko" else ("Blog" if item.get("blog") else item["source"])
+    parts = [f"[{e(src)}] {e(item['title'])}", link_line(item, lang)]
+    aff = ch.get("affiliate") or {}
+    if aff.get("url"):
+        label = aff.get("text") or ("오늘의 추천 상품 보러가기" if lang == "ko" else "Today's picks")
+        disclosure = aff.get("disclosure") or (COUPANG_DISCLOSURE if lang == "ko" else GENERIC_DISCLOSURE_EN)
+        parts.append(f"🛍 <a href=\"{e(aff['url'], quote=True)}\">{e(label)}</a>\n<i>{e(disclosure)}</i>")
+    if ch.get("footer"):
+        parts.append(ch["footer"])
+    return "\n\n".join(parts)
+
+
 def build_message(ch, item, summary_len):
     e = html.escape
     lang = ch.get("lang", "ko")
@@ -161,7 +187,7 @@ def preview_url(key, item):
     return item["link"]
 
 
-def send(token, chat_id, text, preview=None):
+def send(token, chat_id, text, preview=None, no_preview=False):
     if DRY_RUN:
         print(f"--- [{chat_id}] ---\n{text}\n")
         return True
@@ -170,6 +196,7 @@ def send(token, chat_id, text, preview=None):
         "text": text,
         "parse_mode": "HTML",
         "link_preview_options": json.dumps(
+            {"is_disabled": True} if no_preview else
             {"url": preview, "prefer_large_media": True, "show_above_text": True}
             if preview else {"prefer_large_media": True, "show_above_text": True}
         ),
@@ -296,12 +323,15 @@ def main():
         if wait > 0 and not DRY_RUN:
             time.sleep(wait)
         it = items.pop(0)
-        if it.get("blog"):
+        style = ch.get("style", cfg.get("style", "card"))
+        if style == "compact":
+            text, preview = build_compact(ch, it), None
+        elif it.get("blog"):
             blog = blogs[ch["blog"]]
             text, preview = build_blog_message(ch, blog, it, cfg.get("summary_length", 140)), it["link"]
         else:
             text, preview = build_message(ch, it, cfg.get("summary_length", 140)), preview_url(key, it)
-        if send(token, chat_id, text, preview):
+        if send(token, chat_id, text, preview, no_preview=(style == "compact")):
             if it.get("blog"):
                 blog_state[key]["last"][it["link"]] = time.time()
             else:
