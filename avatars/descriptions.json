@@ -1,0 +1,134 @@
+{
+ "entertainment": {
+  "chat": "@ent_now_kr",
+  "about": "연예 뉴스 속보\n수집 키워드: 단독, 속보, 아이돌, K팝 컴백, 드라마 시청률, 영화 관객, 예능, 배우, 신곡, 열애·결혼, 콘서트, 팬미팅 등\n\n본 채널은 기사 제목과 원문 링크만 모아 전달하는 채널이며, 루머·지라시는 올리지 않습니다.\n\n다른 채널: t.me/issue_now_kr"
+ },
+ "sports": {
+  "chat": "@sports_view_kr",
+  "about": "오늘의 경기 분석\n수집 키워드: 경기 프리뷰, 관전 포인트, 경기 결과, KBO, K리그, EPL, 챔스, NBA, KBL, V리그, LPGA, MLB 등\n\n본 채널은 정보 전달 채널이며 베팅·토토를 권유하지 않습니다.\n\n블로그: todaymatch-view.blogspot.com\n다른 채널: t.me/issue_now_kr"
+ },
+ "issue": {
+  "chat": "@issue_now_kr",
+  "about": "실시간 이슈 속보\n수집 키워드: 단독, 속보, 사회, 경제, 정치, 국제, 사건사고, 날씨, IT·과학, 부동산 등\n\n본 채널은 투자 권유가 아닌 정보 전달 채널이며, 모든 판단의 책임은 본인에게 있습니다.\n\n다른 채널: t.me/ent_now_kr"
+ },
+ "en01_football_previews": {
+  "chat": "-1005955744902",
+  "about": "Football Match Previews\nKeywords: match previews, predicted lineups, team news, Champions League\n\nInfo only. No betting tips.\n\nBlog: todaymatch-view.blogspot.com\nMore: t.me/football_transfer_news_en"
+ },
+ "en02_premier_league": {
+  "chat": "-1005831451562",
+  "about": "Premier League Daily\nKeywords: Premier League, Arsenal, Liverpool, Man City, Chelsea, Man United, Spurs\n\nInfo only. No betting tips.\n\nBlog: todaymatch-view.blogspot.com\nMore: t.me/football_previews_daily"
+ },
+ "en03_kleague_asia": {
+  "chat": "-1005794416161",
+  "about": "K-League & Asian Football\nKeywords: K League, AFC Champions League, Son Heung-min, J1 League, Saudi Pro League\n\nInfo only. No betting tips.\n\nBlog: todaymatch-view.blogspot.com\nMore: t.me/football_previews_daily"
+ },
+ "en04_nba": {
+  "chat": "-1005890977642",
+  "about": "NBA Game Analysis\nKeywords: NBA, game recaps, previews, trades, injuries\n\nInfo only. No betting tips.\n\nBlog: todaymatch-view.blogspot.com\nMore: t.me/football_previews_daily"
+ },
+ "en05_health": {
+  "chat": "-1005844120023",
+  "about": "Health News Daily\nKeywords: health studies, medical research, nutrition, breakthroughs\n\nNews only, not medical advice. Ask your doctor.\n\nMore: t.me/medical_tourism_korea"
+ },
+ "en06_medical_tourism": {
+  "chat": "-1005809492338",
+  "about": "Medical Tourism in Korea\nKeywords: medical tourism, Korea hospitals, plastic surgery, international patients\n\nNews only, not medical advice.\n\nMore: t.me/health_news_daily_en"
+ },
+ "en07_personal_finance": {
+  "chat": "-1005978307285",
+  "about": "Personal Finance Tips\nKeywords: saving money, budgeting, credit score, personal finance tips\n\nInfo only, not financial advice. You are responsible for your own decisions.\n\nMore: t.me/money_news_digest"
+ },
+ "en08_money_news": {
+  "chat": "-1006049626009",
+  "about": "Money News Digest\nKeywords: stock market, economy, Fed, interest rates, earnings\n\nInfo only, not investment advice. You are responsible for your own decisions.\n\nMore: t.me/personal_finance_tips_en"
+ },
+ "en09_legal_expats": {
+  "chat": "-1005936496021",
+  "about": "Legal Tips for Expats in Korea\nKeywords: Korea visa, immigration law, foreign workers, residency rules\n\nNews only, not legal advice. Check with a lawyer or immigration office.\n\nMore: t.me/living_in_korea_guide"
+ },
+ "en10_living_korea": {
+  "chat": "-1005830118024",
+  "about": "Living in Korea Guide\nKeywords: living in Korea, Seoul expats, foreign residents, daily life\n\nNews and tips for foreigners in Korea.\n\nMore: t.me/korea_expat_legal_tips"
+ },
+ "en11_kpop": {
+  "chat": "-1005781784485",
+  "about": "K-Pop Breaking News\nKeywords: K-pop, BTS, BLACKPINK, Stray Kids, comebacks, charts\n\nHeadlines and source links only. No rumors.\n\nMore: t.me/kdrama_updates_daily"
+ },
+ "en12_kdrama": {
+  "chat": "-1005922252692",
+  "about": "K-Drama Updates\nKeywords: K-drama, Netflix Korean dramas, ratings, casting\n\nHeadlines and source links only. No rumors.\n\nMore: t.me/kpop_breaking_news_en"
+ },
+ "en13_korea_travel": {
+  "chat": "-1005606166979",
+  "about": "Korea Travel Tips & Deals\nKeywords: Korea travel, Seoul, Busan, Jeju, festivals, deals\n\nTravel news and tips. Check details before you book.\n\nMore: t.me/living_in_korea_guide"
+ },
+ "en14_kbeauty": {
+  "chat": "-1005626976319",
+  "about": "K-Beauty New Arrivals\nKeywords: K-beauty, Korean skincare, Olive Young, new launches\n\nNews only. Patch-test new products.\n\nMore: t.me/kpop_breaking_news_en"
+ },
+ "en15_learn_korean": {
+  "chat": "-1005913888500",
+  "about": "Learn Korean Daily\nKeywords: learn Korean, Hangul, TOPIK, Korean language news\n\nDaily links for Korean learners.\n\nMore: t.me/kdrama_updates_daily"
+ },
+ "en16_korean_food": {
+  "chat": "-1006097155587",
+  "about": "Korean Food & Recipes\nKeywords: Korean food, recipes, kimchi, bibimbap, Korean BBQ\n\nFood news and recipes, source links only.\n\nMore: t.me/living_in_korea_guide"
+ },
+ "en17_transfers": {
+  "chat": "-1005650827131",
+  "about": "Football Transfer News\nKeywords: transfer news, signings, contracts, rumours from trusted outlets\n\nInfo only. No betting tips.\n\nMore: t.me/premierleague_daily_en"
+ },
+ "en18_ufc_boxing": {
+  "chat": "-1005693672229",
+  "about": "UFC & Boxing News\nKeywords: UFC, boxing, MMA, fight results, fight cards\n\nInfo only. No betting tips.\n\nMore: t.me/football_previews_daily"
+ },
+ "en19_anime_webtoon": {
+  "chat": "-1005622385933",
+  "about": "Anime & Webtoon Updates\nKeywords: anime, manga, webtoon, adaptations, release dates\n\nHeadlines and source links only.\n\nMore: t.me/kdrama_updates_daily"
+ },
+ "en20_free_games": {
+  "chat": "-1005935237185",
+  "about": "Free Games Alert\nKeywords: free games, Epic Games Store, Steam, free-to-play\n\nFree game alerts with source links.\n\nMore: t.me/daily_ai_tools_news"
+ },
+ "en21_ai_tools": {
+  "chat": "-1005695624587",
+  "about": "AI Tools Daily\nKeywords: AI tools, ChatGPT, Claude, Gemini, generative AI apps\n\nHeadlines and source links only.\n\nMore: t.me/money_news_digest"
+ },
+ "en22_tech_news": {
+  "chat": "-1005830614827",
+  "about": "Tech News Digest\nKeywords: tech news, Apple, Google, Microsoft, smartphones, gadgets\n\nHeadlines and source links only.\n\nMore: t.me/daily_ai_tools_news"
+ },
+ "en23_movies": {
+  "chat": "-1005976243538",
+  "about": "Netflix & Movie Releases\nKeywords: Netflix releases, movie trailers, box office, streaming\n\nHeadlines and source links only.\n\nMore: t.me/kdrama_updates_daily"
+ },
+ "en24_world_news": {
+  "chat": "-1005774169464",
+  "about": "World Breaking News\nKeywords: breaking news, world, politics, economy, conflicts, disasters\n\nHeadlines and source links only. Not investment advice.\n\nMore: t.me/money_news_digest"
+ },
+ "en25_amazon_deals": {
+  "chat": "-1005631411555",
+  "about": "Amazon Deals Daily\nKeywords: Amazon deals, price drops, sales, bestsellers\n\nPrices change fast; check before you buy. May contain affiliate links.\n\nMore: t.me/daily_ai_tools_news"
+ },
+ "en26_aliexpress": {
+  "chat": "-1005818384678",
+  "about": "AliExpress Finds\nKeywords: AliExpress, Temu, gadgets, sales, finds\n\nPrices change fast; check before you buy. May contain affiliate links.\n\nMore: t.me/amazon_deals_daily_en"
+ },
+ "en27_free_courses": {
+  "chat": "-1005703250847",
+  "about": "Free Courses & Coupons\nKeywords: free online courses, certificates, Coursera, Udemy coupons\n\nCheck the course page; offers can end anytime.\n\nMore: t.me/daily_ai_tools_news"
+ },
+ "en28_remote_jobs": {
+  "chat": "-1005962816308",
+  "about": "Remote Jobs Worldwide\nKeywords: remote jobs, work from home, hiring now\n\nVerify every employer. Never pay to apply.\n\nMore: t.me/daily_ai_tools_news"
+ },
+ "en29_digital_nomad": {
+  "chat": "-1005623758164",
+  "about": "Digital Nomad Life\nKeywords: digital nomad, nomad visas, remote work travel\n\nNews and tips with source links.\n\nMore: t.me/living_in_korea_guide"
+ },
+ "en30_life_hacks": {
+  "chat": "-1005758581001",
+  "about": "Life Hacks\nKeywords: life hacks, productivity, cleaning, home tips\n\nTips with source links.\n\nMore: t.me/daily_ai_tools_news"
+ }
+}
