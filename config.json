@@ -304,7 +304,9 @@
         "https://www.koreaherald.com/rss/020000000000.xml",
         "https://news.google.com/rss/search?q=living+in+Korea+foreigners+when%3A1d&hl=en-US&gl=US&ceid=US:en",
         "https://news.google.com/rss/search?q=Seoul+expats+when%3A1d&hl=en-US&gl=US&ceid=US:en",
-        "https://news.google.com/rss/search?q=Korea+foreign+residents+when%3A1d&hl=en-US&gl=US&ceid=US:en"
+        "https://news.google.com/rss/search?q=Korea+foreign+residents+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=expats+in+Korea+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=foreigners+in+Korea+when%3A1d&hl=en-US&gl=US&ceid=US:en"
       ],
       "affiliate": {
         "text": "",
@@ -396,7 +398,9 @@
       "feeds": [
         "https://news.google.com/rss/search?q=learn+Korean+language+when%3A1d&hl=en-US&gl=US&ceid=US:en",
         "https://news.google.com/rss/search?q=Korean+language+learners+when%3A1d&hl=en-US&gl=US&ceid=US:en",
-        "https://news.google.com/rss/search?q=TOPIK+OR+Hangul+when%3A1d&hl=en-US&gl=US&ceid=US:en"
+        "https://news.google.com/rss/search?q=TOPIK+OR+Hangul+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=Korean+language+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=Korean+language+class+OR+course+when%3A1d&hl=en-US&gl=US&ceid=US:en"
       ],
       "affiliate": {
         "text": "",
@@ -598,7 +602,9 @@
       "feeds": [
         "https://news.google.com/rss/search?q=AliExpress+when%3A1d&hl=en-US&gl=US&ceid=US:en",
         "https://news.google.com/rss/search?q=AliExpress+sale+when%3A1d&hl=en-US&gl=US&ceid=US:en",
-        "https://news.google.com/rss/search?q=Temu+OR+AliExpress+gadgets+when%3A1d&hl=en-US&gl=US&ceid=US:en"
+        "https://news.google.com/rss/search?q=Temu+OR+AliExpress+gadgets+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=AliExpress+deal+when%3A1d&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=AliExpress+coupon+OR+discount+when%3A1d&hl=en-US&gl=US&ceid=US:en"
       ],
       "affiliate": {
         "text": "",
@@ -633,7 +639,6 @@
       "max_posts_per_run": 4,
       "feeds": [
         "https://weworkremotely.com/remote-jobs.rss",
-        "https://remoteok.com/remote-jobs.rss",
         "https://news.google.com/rss/search?q=remote+jobs+hiring+when%3A1d&hl=en-US&gl=US&ceid=US:en",
         "https://news.google.com/rss/search?q=work+from+home+jobs+when%3A1d&hl=en-US&gl=US&ceid=US:en"
       ],
